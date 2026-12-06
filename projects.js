@@ -27,7 +27,7 @@ window.PROJECTS = [
   },
   {
     "id": "isometric-view",
-    "title": "Isometric View",
+    "title": "Isometric View Podcast Launch",
     "badge": "Internship",
     "description": "Identity and cover art for Loft Design's podcast about how design really happens.",
     "cover": "assets/projects/isometric-view-mockup.jpg",
