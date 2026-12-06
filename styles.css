@@ -6,9 +6,9 @@
   --faint: #a8a59d;
   --line: #ebeae6;
   --accent: #2f3fa3;
-  --serif: "Instrument Serif", Georgia, serif;
-  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "DM Mono", ui-monospace, Menlo, monospace;
+  --serif: "Lora", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: var(--sans);
   --side-w: 300px;
   --pad: 28px;
 }
@@ -67,8 +67,11 @@ ul { list-style: none; }
 .name {
   margin-top: 22px;
   font-family: var(--serif);
-  font-size: 36px;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 38px;
   line-height: 1.1;
+  letter-spacing: -0.01em;
 }
 .kicker {
   margin-top: 6px;
@@ -169,7 +172,7 @@ ul { list-style: none; }
   gap: 12px;
   margin-top: 14px;
 }
-.card-title { font-family: var(--serif); font-weight: 400; font-size: 25px; line-height: 1.2; }
+.card-title { font-family: var(--sans); font-weight: 500; font-size: 19px; letter-spacing: -0.01em; line-height: 1.2; }
 .badge {
   flex: none;
   padding: 3px 8px;
@@ -192,7 +195,7 @@ ul { list-style: none; }
 }
 .meta div { padding: 0 12px; border-left: 1px solid var(--line); }
 .meta div:first-child { padding-left: 0; border-left: 0; }
-.meta strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 18px; line-height: 1.2; }
+.meta strong { display: block; font-family: var(--sans); font-weight: 500; font-size: 14.5px; line-height: 1.2; }
 .meta span {
   display: block;
   margin-top: 3px;
@@ -207,7 +210,7 @@ ul { list-style: none; }
 
 /* ---------- Page headers (About, Playground) ---------- */
 .page-head { max-width: 680px; margin-bottom: 28px; }
-.page-head h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5vw, 60px); line-height: 1.05; }
+.page-head h1 { font-family: var(--sans); font-weight: 500; font-size: clamp(40px, 5vw, 60px); line-height: 1.05; }
 .page-head h1 em { color: var(--accent); }
 .page-head p { margin-top: 14px; font-size: 16px; color: var(--muted); }
 
@@ -263,7 +266,7 @@ ul { list-style: none; }
   border-top: 1px solid var(--line);
   color: var(--muted);
 }
-.tagline { font-family: var(--serif); font-size: clamp(24px, 2.4vw, 30px); line-height: 1.25; color: var(--ink); }
+.tagline { font-family: var(--sans); font-weight: 500; letter-spacing: -0.01em; font-size: clamp(20px, 2vw, 24px); line-height: 1.25; color: var(--ink); }
 .tagline em { color: var(--accent); }
 .footer .links a {
   display: inline-block;
