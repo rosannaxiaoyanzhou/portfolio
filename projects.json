@@ -1,0 +1,112 @@
+[
+  {
+    "id": "ivan-dominguez",
+    "title": "Ivan Dominguez",
+    "badge": "Vibe Coding",
+    "description": "A scrapbook-style photo book site with handwritten captions.",
+    "cover": "assets/projects/ivan-dominguez.jpg",
+    "url": "https://www.ivandominguez.xyz/",
+    "meta": [
+      {
+        "value": "Design + code",
+        "label": "Role"
+      },
+      {
+        "value": "Photo book",
+        "label": "Type"
+      },
+      {
+        "value": "Live",
+        "label": "Status"
+      }
+    ]
+  },
+  {
+    "id": "common-ground",
+    "title": "Common Ground",
+    "badge": "Vibe Coding",
+    "description": "A symbol font for reading and speaking across languages, with a searchable dictionary and a keyboard.",
+    "cover": "assets/projects/common-ground.jpg",
+    "url": "https://rosannaxiaoyanzhou.github.io/common-ground-language/",
+    "meta": [
+      {
+        "value": "Design + code",
+        "label": "Role"
+      },
+      {
+        "value": "Symbol font",
+        "label": "Type"
+      },
+      {
+        "value": "161",
+        "label": "Symbols"
+      }
+    ]
+  },
+  {
+    "id": "moka-eva",
+    "title": "Moka Eva",
+    "badge": "UX Case Study",
+    "description": "UX for an AI recruiting assistant that helps hiring teams find and review candidates.",
+    "cover": "assets/projects/moka-eva.jpg",
+    "url": "https://rosannazhou.com/moka-eva",
+    "meta": [
+      {
+        "value": "UX designer",
+        "label": "Role"
+      },
+      {
+        "value": "AI recruiting",
+        "label": "Focus"
+      },
+      {
+        "value": "B2B SaaS",
+        "label": "Platform"
+      }
+    ]
+  },
+  {
+    "id": "loft-design",
+    "title": "Loft Design",
+    "badge": "Internship",
+    "description": "Website design for an award-winning product design agency.",
+    "cover": "assets/projects/loft.jpg",
+    "url": "https://www.loft.design/",
+    "meta": [
+      {
+        "value": "Web designer",
+        "label": "Role"
+      },
+      {
+        "value": "Agency site",
+        "label": "Type"
+      },
+      {
+        "value": "Live",
+        "label": "Status"
+      }
+    ]
+  },
+  {
+    "id": "isometric-view",
+    "title": "Isometric View",
+    "badge": "Internship",
+    "description": "Identity and cover art for Loft Design's podcast about how design really happens.",
+    "cover": "assets/projects/isometric-view.jpg",
+    "url": "https://open.spotify.com/show/033U6cWUim9OcXLLJJEPEn",
+    "meta": [
+      {
+        "value": "Brand designer",
+        "label": "Role"
+      },
+      {
+        "value": "Podcast",
+        "label": "Format"
+      },
+      {
+        "value": "Spotify",
+        "label": "On air"
+      }
+    ]
+  }
+]
