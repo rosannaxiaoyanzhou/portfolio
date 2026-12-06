@@ -153,7 +153,6 @@ ul { list-style: none; }
   text-decoration: none;
   transition: transform 0.35s ease, opacity 0.6s ease;
 }
-.grid .card:nth-child(even) { margin-top: 32px; }
 
 .frame {
   overflow: hidden;
@@ -288,7 +287,6 @@ ul { list-style: none; }
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
   .grid { grid-template-columns: 1fr; }
-  .grid .card:nth-child(even) { margin-top: 0; }
   .about { grid-template-columns: 1fr; }
   .photo { max-width: 240px; order: -1; }
 }

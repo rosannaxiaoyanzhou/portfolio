@@ -26,6 +26,29 @@ window.PROJECTS = [
     ]
   },
   {
+    "id": "isometric-view",
+    "title": "Isometric View",
+    "badge": "Internship",
+    "description": "Identity and cover art for Loft Design's podcast about how design really happens.",
+    "cover": "assets/projects/isometric-view-mockup.jpg",
+    "video": "assets/projects/isometric-view.mp4",
+    "url": "https://open.spotify.com/show/033U6cWUim9OcXLLJJEPEn",
+    "meta": [
+      {
+        "value": "Brand designer",
+        "label": "Role"
+      },
+      {
+        "value": "Podcast",
+        "label": "Format"
+      },
+      {
+        "value": "Spotify",
+        "label": "On air"
+      }
+    ]
+  },
+  {
     "id": "ivan-dominguez",
     "title": "Ivan Dominguez",
     "badge": "Vibe Coding",
@@ -88,28 +111,6 @@ window.PROJECTS = [
       {
         "value": "B2B SaaS",
         "label": "Platform"
-      }
-    ]
-  },
-  {
-    "id": "isometric-view",
-    "title": "Isometric View",
-    "badge": "Internship",
-    "description": "Identity and cover art for Loft Design's podcast about how design really happens.",
-    "cover": "assets/projects/isometric-view.jpg",
-    "url": "https://open.spotify.com/show/033U6cWUim9OcXLLJJEPEn",
-    "meta": [
-      {
-        "value": "Brand designer",
-        "label": "Role"
-      },
-      {
-        "value": "Podcast",
-        "label": "Format"
-      },
-      {
-        "value": "Spotify",
-        "label": "On air"
       }
     ]
   }
