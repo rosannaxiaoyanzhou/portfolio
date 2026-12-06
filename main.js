@@ -1,8 +1,9 @@
-// Renders project cards from a JSON file into #grid.
-// index.html uses projects.json; playground.html uses playground.json.
+// Renders project cards into #grid.
+// index.html uses window.PROJECTS (projects.js); playground.html uses window.PLAYGROUND (playground.js).
+// The lists are plain scripts, not fetched JSON, so the site also works when index.html is opened directly.
 
 const grid = document.getElementById("grid");
-const source = grid.dataset.source || "projects.json";
+const items = window[grid.dataset.source || "PROJECTS"] || [];
 
 function el(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
@@ -14,10 +15,30 @@ function el(tag, attrs = {}, children = []) {
   return node;
 }
 
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function renderVideo(p) {
+  const video = el("video", {
+    src: p.video,
+    poster: p.cover,
+    "aria-label": `${p.title} preview`,
+    muted: "",
+    loop: "",
+    playsinline: "",
+    preload: "metadata",
+  });
+  video.muted = true; // needed for autoplay in every browser
+  if (!reduceMotion) {
+    video.autoplay = true;
+    video.setAttribute("autoplay", "");
+  }
+  return video;
+}
+
 function renderCard(p) {
-  const frame = el("div", { class: "frame" }, [
-    el("img", { src: p.cover, alt: `${p.title} preview`, loading: "lazy" }),
-  ]);
+  // A project can have a "video" (silent loop) with "cover" as its still image
+  const media = p.video ? renderVideo(p) : el("img", { src: p.cover, alt: `${p.title} preview`, loading: "lazy" });
+  const frame = el("div", { class: "frame" }, [media]);
   const head = el("div", { class: "card-head" }, [
     el("h2", { class: "card-title", text: p.title }),
     el("span", { class: "badge", text: p.badge }),
@@ -35,22 +56,15 @@ function renderCard(p) {
   return el("a", attrs, children);
 }
 
-fetch(source)
-  .then((r) => r.json())
-  .then((items) => {
-    if (!items.length) {
-      grid.replaceWith(el("p", { class: "empty", text: grid.dataset.empty || "Nothing here yet." }));
-      return;
-    }
-    items.forEach((p, i) => {
-      const card = renderCard(p);
-      card.style.animationDelay = `${i * 80}ms`;
-      grid.append(card);
-    });
-  })
-  .catch(() => {
-    grid.textContent = "Projects could not load. If you opened this file directly, run it from a local server.";
+if (!items.length) {
+  grid.replaceWith(el("p", { class: "empty", text: grid.dataset.empty || "Nothing here yet." }));
+} else {
+  items.forEach((p, i) => {
+    const card = renderCard(p);
+    card.style.animationDelay = `${i * 80}ms`;
+    grid.append(card);
   });
+}
 
 const nowDate = document.getElementById("now-date");
 if (nowDate) nowDate.textContent = new Date().toLocaleDateString("en-US", { month: "short", year: "numeric" });

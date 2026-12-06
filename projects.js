@@ -1,4 +1,30 @@
-[
+// Projects shown on My Work (index.html), in order.
+// To add one, copy a block between { } and change the values.
+// "cover" is the image; add "video" too for a looping silent thumbnail.
+window.PROJECTS = [
+  {
+    "id": "loft-design",
+    "title": "Loft Design Website Revamp",
+    "badge": "Internship",
+    "description": "Redesign of an award-winning product design agency's website, during my internship.",
+    "cover": "assets/projects/loft-mockup.jpg",
+    "video": "assets/projects/loft-mockup.mp4",
+    "url": "https://www.loft.design/",
+    "meta": [
+      {
+        "value": "Web designer",
+        "label": "Role"
+      },
+      {
+        "value": "Website revamp",
+        "label": "Type"
+      },
+      {
+        "value": "Live",
+        "label": "Status"
+      }
+    ]
+  },
   {
     "id": "ivan-dominguez",
     "title": "Ivan Dominguez",
@@ -66,28 +92,6 @@
     ]
   },
   {
-    "id": "loft-design",
-    "title": "Loft Design",
-    "badge": "Internship",
-    "description": "Website design for an award-winning product design agency.",
-    "cover": "assets/projects/loft.jpg",
-    "url": "https://www.loft.design/",
-    "meta": [
-      {
-        "value": "Web designer",
-        "label": "Role"
-      },
-      {
-        "value": "Agency site",
-        "label": "Type"
-      },
-      {
-        "value": "Live",
-        "label": "Status"
-      }
-    ]
-  },
-  {
     "id": "isometric-view",
     "title": "Isometric View",
     "badge": "Internship",
@@ -109,4 +113,4 @@
       }
     ]
   }
-]
+];
