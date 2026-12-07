@@ -13,7 +13,7 @@ const SITE = {
   ],
   links: [
     { href: "mailto:xz3226@nyu.edu", label: "Email" },
-    { href: "https://www.linkedin.com/", label: "LinkedIn" },
+    { href: "https://www.linkedin.com/in/xiaoyanzhou20011231", label: "LinkedIn" },
     { href: "https://github.com/rosannaxiaoyanzhou", label: "GitHub" },
   ],
 };
