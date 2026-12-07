@@ -208,7 +208,7 @@ ul { list-style: none; }
 .page-head p { margin-top: 14px; font-size: 16px; color: var(--muted); }
 
 /* ---------- About ---------- */
-.about { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 56px; max-width: 980px; }
+.about { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 56px; max-width: 1080px; }
 .about-body p { font-size: 17px; line-height: 1.75; color: #3a3935; }
 .about-body p + p { margin-top: 18px; }
 .photo {
@@ -298,7 +298,7 @@ html.pl-watering, html.pl-watering * { cursor: none !important; }
 @media (max-width: 1000px) {
   .grid { grid-template-columns: 1fr; }
   .about { grid-template-columns: 1fr; }
-  .photo { max-width: 240px; order: -1; }
+  .photo { max-width: 360px; order: -1; }
 }
 @media (max-width: 760px) {
   .layout { grid-template-columns: 1fr; }
