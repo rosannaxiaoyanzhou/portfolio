@@ -54,7 +54,6 @@ const SITE = {
   if (footer) {
     footer.innerHTML = `
       <p class="tagline">Hi neighbor, mind watering my plants?<br /><em>Let's grow something together :)</em></p>
-      <ul class="links">${SITE.links.map((l) => `<li><a href="${l.href}"${ext(l.href)}>${l.label}</a></li>`).join("")}</ul>
       <div class="plants" id="plants"></div>
       <p class="copy">© ${new Date().getFullYear()} Xiaoyan (Rosanna) Zhou</p>`;
   }
