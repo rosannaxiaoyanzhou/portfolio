@@ -273,7 +273,7 @@ html.pl-watering, html.pl-watering * { cursor: none !important; }
 .pl-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 100; overflow: hidden; }
 .pl-kettle { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity 0.15s; will-change: transform; }
 .pl-kettle.on { opacity: 1; }
-.pl-kettle svg { display: block; transform-origin: 11.4px 16.2px; transition: transform 0.22s cubic-bezier(0.3, 0.7, 0.4, 1); filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.15)); }
+.pl-kettle svg { display: block; transform-origin: 11.4px 16.2px; transition: transform 0.22s cubic-bezier(0.3, 0.7, 0.4, 1); }
 .pl-kettle.pour svg { transform: rotate(-35deg); }
 .pl-drop { position: absolute; left: 0; top: 0; width: 3.5px; height: 6px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: rgba(112, 158, 208, 0.85); }
 .pl-splash { position: absolute; left: 0; top: 0; width: 10px; height: 4px; border: 1.5px solid rgba(112, 158, 208, 0.7); border-radius: 50%; animation: pl-splash 0.35s ease-out forwards; }

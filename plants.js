@@ -378,15 +378,41 @@
   }
 
   // ---------- watering can ----------
+  // Painted like the plants: wobbly edges, paper grain, darker pooled rims
   const KETTLE = `<svg viewBox="0 0 120 84" width="81" height="57" aria-hidden="true">
-    <path d="M47 63 L20 31 L27 24 L50 47 Z" fill="#9d9d99"/>
-    <path d="M25 29 L43 50" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
-    <ellipse cx="17" cy="24" rx="6.5" ry="10.5" transform="rotate(-42 17 24)" fill="#8b8b87"/>
-    <path d="M90 29 C114 22 118 57 94 63" fill="none" stroke="#9d9d99" stroke-width="7" stroke-linecap="round"/>
-    <path d="M44 72 L49 24 Q50 19 55 19 L85 19 Q90 19 91 24 L98 72 Q98 79 91 79 L51 79 Q44 79 44 72Z" fill="#acaca8"/>
-    <path d="M89 30 L94 72" stroke="#8f8f8b" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>
-    <ellipse cx="70" cy="20" rx="20" ry="3.2" fill="#8b8b87"/>
-    <path d="M55 31 L52 66" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+    <defs>
+      <filter id="pl-kwc" x="-10%" y="-15%" width="120%" height="130%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="11" result="warp"/>
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="wob"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="6" result="fine"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="2" result="blot"/>
+        <feComposite in="fine" in2="blot" operator="arithmetic" k2="0.45" k3="0.55" result="mix"/>
+        <feColorMatrix in="mix" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.5 0 0 0 1.62" result="grain"/>
+        <feComposite in="wob" in2="grain" operator="in" result="paint"/>
+        <feMorphology in="wob" operator="erode" radius="1.4" result="inner"/>
+        <feComposite in="wob" in2="inner" operator="out" result="rim"/>
+        <feColorMatrix in="rim" type="matrix" values="0.62 0 0 0 0  0 0.62 0 0 0  0 0 0.62 0 0  0 0 0 0.55 0" result="rimDark"/>
+        <feMerge><feMergeNode in="paint"/><feMergeNode in="rimDark"/></feMerge>
+      </filter>
+    </defs>
+    <g filter="url(#pl-kwc)">
+      <path d="M47 63 L20 31 L27 24 L50 47 Z" fill="#9d9d99" fill-opacity=".92"/>
+      <path d="M90 29 C114 22 118 57 94 63" fill="none" stroke="#9d9d99" stroke-opacity=".92" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g filter="url(#pl-kwc)">
+      <ellipse cx="17" cy="24" rx="6.5" ry="10.5" transform="rotate(-42 17 24)" fill="#8b8b87" fill-opacity=".92"/>
+    </g>
+    <g filter="url(#pl-kwc)">
+      <path d="M44 72 L49 24 Q50 19 55 19 L85 19 Q90 19 91 24 L98 72 Q98 79 91 79 L51 79 Q44 79 44 72Z" fill="#acaca8" fill-opacity=".92"/>
+      <path d="M58 30 Q72 26 84 32 L87 62 Q70 70 55 62Z" fill="#c9c9c5" fill-opacity=".45"/>
+      <path d="M48 70 Q70 77 95 70 L96 74 Q96 78 91 78 L51 78 Q46 78 46 74Z" fill="#8f8f8b" fill-opacity=".35"/>
+      <path d="M89 30 L94 72" stroke="#8f8f8b" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+      <path d="M55 31 L52 66" stroke="#f4f4f2" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g filter="url(#pl-kwc)">
+      <ellipse cx="70" cy="20" rx="20" ry="3.2" fill="#82827e" fill-opacity=".9"/>
+    </g>
+    <path d="M25 29 L43 50" stroke="#f4f4f2" stroke-opacity=".5" stroke-width="1.8" stroke-linecap="round"/>
   </svg>`;
   const HX = 11.4, HY = 16.2; // the spout's rose, in px: this point sits on the pointer
 
