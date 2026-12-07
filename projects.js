@@ -21,7 +21,7 @@ window.PROJECTS = [
         "label": "Type"
       },
       {
-        "value": "Live",
+        "value": "Shipped",
         "label": "Status"
       }
     ]
@@ -44,8 +44,8 @@ window.PROJECTS = [
         "label": "Format"
       },
       {
-        "value": "Spotify",
-        "label": "On air"
+        "value": "Shipped",
+        "label": "Status"
       }
     ]
   },
@@ -67,8 +67,8 @@ window.PROJECTS = [
         "label": "Type"
       },
       {
-        "value": "161",
-        "label": "Symbols"
+        "value": "Live",
+        "label": "Status"
       }
     ]
   },
@@ -90,8 +90,8 @@ window.PROJECTS = [
         "label": "Focus"
       },
       {
-        "value": "B2B SaaS",
-        "label": "Platform"
+        "value": "Shipped",
+        "label": "Status"
       }
     ]
   },
