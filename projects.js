@@ -49,28 +49,6 @@ window.PROJECTS = [
     ]
   },
   {
-    "id": "ivan-dominguez",
-    "title": "Ivan Dominguez",
-    "badge": "Vibe Coding",
-    "description": "A scrapbook-style photo book site with handwritten captions.",
-    "cover": "assets/projects/ivan-dominguez.jpg",
-    "url": "https://www.ivandominguez.xyz/",
-    "meta": [
-      {
-        "value": "Design + code",
-        "label": "Role"
-      },
-      {
-        "value": "Photo book",
-        "label": "Type"
-      },
-      {
-        "value": "Live",
-        "label": "Status"
-      }
-    ]
-  },
-  {
     "id": "common-ground",
     "title": "Common Ground",
     "badge": "Vibe Coding",
@@ -111,6 +89,28 @@ window.PROJECTS = [
       {
         "value": "B2B SaaS",
         "label": "Platform"
+      }
+    ]
+  },
+  {
+    "id": "ivan-dominguez",
+    "title": "Ivan Dominguez",
+    "badge": "Vibe Coding",
+    "description": "A scrapbook-style photo book site with handwritten captions.",
+    "cover": "assets/projects/ivan-dominguez.jpg",
+    "url": "https://www.ivandominguez.xyz/",
+    "meta": [
+      {
+        "value": "Design + code",
+        "label": "Role"
+      },
+      {
+        "value": "Photo book",
+        "label": "Type"
+      },
+      {
+        "value": "Live",
+        "label": "Status"
       }
     ]
   }
