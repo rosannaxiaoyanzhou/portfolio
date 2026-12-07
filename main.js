@@ -65,6 +65,3 @@ if (!items.length) {
     grid.append(card);
   });
 }
-
-const nowDate = document.getElementById("now-date");
-if (nowDate) nowDate.textContent = new Date().toLocaleDateString("en-US", { month: "short", year: "numeric" });
