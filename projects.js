@@ -97,7 +97,7 @@ window.PROJECTS = [
   },
   {
     "id": "ivan-dominguez",
-    "title": "Infinite Canva for Photography website",
+    "title": "Infinite Canvas for Photography Website",
     "badge": "Vibe coding",
     "description": "A scrapbook-style photo book site with handwritten captions.",
     "cover": "assets/projects/ivan-dominguez-mockup.jpg",
