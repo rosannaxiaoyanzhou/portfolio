@@ -97,10 +97,11 @@ window.PROJECTS = [
   },
   {
     "id": "ivan-dominguez",
-    "title": "Ivan Dominguez",
+    "title": "Infinite Canva for Photography website",
     "badge": "Vibe coding",
     "description": "A scrapbook-style photo book site with handwritten captions.",
-    "cover": "assets/projects/ivan-dominguez.jpg",
+    "cover": "assets/projects/ivan-dominguez-mockup.jpg",
+    "video": "assets/projects/ivan-dominguez.mp4",
     "url": "https://www.ivandominguez.xyz/",
     "meta": [
       {
@@ -112,7 +113,7 @@ window.PROJECTS = [
         "label": "Type"
       },
       {
-        "value": "Live",
+        "value": "Shipped",
         "label": "Status"
       }
     ]
