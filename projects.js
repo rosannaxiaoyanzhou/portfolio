@@ -51,7 +51,7 @@ window.PROJECTS = [
   {
     "id": "common-ground",
     "title": "Common Ground",
-    "badge": "Vibe Coding",
+    "badge": "Vibe coding",
     "description": "A symbol font for reading and speaking across languages, with a searchable dictionary and a keyboard.",
     "cover": "assets/projects/common-ground.jpg",
     "url": "https://rosannaxiaoyanzhou.github.io/common-ground-language/",
@@ -73,7 +73,7 @@ window.PROJECTS = [
   {
     "id": "moka-eva",
     "title": "Moka Eva",
-    "badge": "UX Case Study",
+    "badge": "UX case study",
     "description": "UX for an AI recruiting assistant that helps hiring teams find and review candidates.",
     "cover": "assets/projects/moka-eva.jpg",
     "url": "",
@@ -95,7 +95,7 @@ window.PROJECTS = [
   {
     "id": "ivan-dominguez",
     "title": "Ivan Dominguez",
-    "badge": "Vibe Coding",
+    "badge": "Vibe coding",
     "description": "A scrapbook-style photo book site with handwritten captions.",
     "cover": "assets/projects/ivan-dominguez.jpg",
     "url": "https://www.ivandominguez.xyz/",

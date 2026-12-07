@@ -7,8 +7,8 @@ const SITE = {
   bio: `I design products that align user value with business impact, and lately I build them too.
         Previously designed web &amp; brand at <a href="https://www.loft.design/" target="_blank" rel="noopener">Loft&nbsp;Design</a>.`,
   pages: [
-    { href: "index.html", label: "01. My Work" },
-    { href: "about.html", label: "02. About Me" },
+    { href: "index.html", label: "01. My work" },
+    { href: "about.html", label: "02. About me" },
     { href: "playground.html", label: "03. Playground" },
   ],
   links: [
