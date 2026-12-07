@@ -263,7 +263,7 @@ ul { list-style: none; }
   border-top: 1px solid var(--line);
   color: var(--muted);
 }
-.tagline { font-family: var(--sans); font-weight: 500; letter-spacing: -0.01em; font-size: clamp(20px, 2vw, 24px); line-height: 1.25; color: var(--ink); }
+.tagline { font-family: var(--serif); font-style: italic; font-weight: 600; letter-spacing: -0.01em; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.25; color: var(--ink); }
 .tagline em { color: var(--accent); }
 .footer .links a {
   display: inline-block;
@@ -281,6 +281,8 @@ ul { list-style: none; }
 .reveal { animation: fade-up 0.7s ease backwards; }
 @keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .card:hover { transform: translateY(-4px); }
+.card.no-link:hover { transform: none; }
+.card.no-link:hover .frame img { transform: none; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {

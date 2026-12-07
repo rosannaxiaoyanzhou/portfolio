@@ -76,7 +76,7 @@ window.PROJECTS = [
     "badge": "UX Case Study",
     "description": "UX for an AI recruiting assistant that helps hiring teams find and review candidates.",
     "cover": "assets/projects/moka-eva.jpg",
-    "url": "https://rosannazhou.com/moka-eva",
+    "url": "",
     "meta": [
       {
         "value": "UX designer",

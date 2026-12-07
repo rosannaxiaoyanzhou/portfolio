@@ -51,6 +51,8 @@ function renderCard(p) {
       ))
     );
   }
+  // No url yet: show the card without a link
+  if (!p.url) return el("div", { class: "card reveal no-link" }, children);
   const attrs = { class: "card reveal", href: p.url };
   if (/^https?:/.test(p.url)) Object.assign(attrs, { target: "_blank", rel: "noopener" });
   return el("a", attrs, children);
