@@ -47,8 +47,7 @@ const SITE = {
           <p class="label">Outbound</p>
           <p>${outbound}</p>
         </div>
-      </div>
-      <p class="clock"><span id="clock">--:--:--</span> <span class="tz">NYC</span></p>`;
+      </div>`;
   }
 
   const footer = document.getElementById("footer");
@@ -58,17 +57,6 @@ const SITE = {
       <ul class="links">${SITE.links.map((l) => `<li><a href="${l.href}"${ext(l.href)}>${l.label}</a></li>`).join("")}</ul>
       <div class="plants" id="plants"></div>
       <p class="copy">© ${new Date().getFullYear()} Xiaoyan (Rosanna) Zhou</p>`;
-  }
-
-  // Live New York clock
-  const clock = document.getElementById("clock");
-  if (clock) {
-    const fmt = new Intl.DateTimeFormat("en-US", {
-      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true, timeZone: "America/New_York",
-    });
-    const tick = () => (clock.textContent = fmt.format(new Date()));
-    tick();
-    setInterval(tick, 1000);
   }
 
 })();

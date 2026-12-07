@@ -103,8 +103,6 @@ ul { list-style: none; }
 .outbound a { text-decoration: none; }
 .outbound a:hover { color: var(--ink); text-decoration: underline; }
 
-.clock { margin-top: 28px; font-family: var(--mono); font-size: 12.5px; color: var(--faint); }
-.clock .tz { margin-left: 6px; font-size: 11px; letter-spacing: 0.01em; }
 
 /* ---------- Main ---------- */
 .main { padding: 40px clamp(20px, 3.5vw, 48px) 80px; min-width: 0; }
@@ -303,7 +301,6 @@ html.pl-watering, html.pl-watering * { cursor: none !important; }
 @media (max-width: 760px) {
   .layout { grid-template-columns: 1fr; }
   .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding-top: 28px; }
-  .clock { display: none; }
   .footer { grid-template-columns: 1fr 1fr; }
   .tagline { grid-column: 1 / -1; }
   .plants { grid-column: 1 / -1; grid-row: auto; justify-self: center; max-width: 420px; margin: 0; }
