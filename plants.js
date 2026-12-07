@@ -3,7 +3,8 @@
 // Each plant grows once per visit: taller and new leaves. The monstera grows one leaf and
 // its leaves split open; the begonia grows two leaves and blooms; the avocado sprout shoots up
 // and grows four leaves along its stem.
-// Watering again still pours, but they stay as they are. Reloading the page resets them.
+// Watering again still pours, but they stay as they are. Grown plants stay grown on every page
+// of the site (sessionStorage) until the visitor closes the tab and comes back.
 (function () {
   const host = document.getElementById("plants");
   if (!host) return;
@@ -349,13 +350,23 @@
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
 
-  PLANTS.forEach((P) => render(P, performance.now()));
+  // Plants already watered on another page of this visit start fully grown
+  const KEY = "rz-plants-grown";
+  const store = {
+    get() { try { return JSON.parse(sessionStorage.getItem(KEY)) || []; } catch { return []; } },
+    add(name) { try { sessionStorage.setItem(KEY, JSON.stringify([...new Set([...this.get(), name])])); } catch {} },
+  };
+  const grownBefore = store.get();
+  PLANTS.forEach((P) => {
+    if (grownBefore.includes(P.name)) { P.grown = true; P.growAt = -Infinity; }
+    render(P, performance.now());
+  });
 
   // Water a plant; the water reaches it after `delay` ms.
   function water(P, delay) {
     const now = performance.now();
     P.wateredAt = now + delay;
-    if (!P.grown) { P.grown = true; P.growAt = now + delay + 120; }
+    if (!P.grown) { P.grown = true; P.growAt = now + delay + 120; store.add(P.name); }
     P.busyUntil = Math.max(P.busyUntil, now + delay + 2600);
     kick();
   }
