@@ -54,12 +54,9 @@ const SITE = {
   const footer = document.getElementById("footer");
   if (footer) {
     footer.innerHTML = `
-      <p class="tagline">Good ideas deserve to be clicked on.<br /><em>Let's build one together.</em></p>
+      <p class="tagline">Hi neighbor, mind watering my plants?<br /><em>Let's grow something together :)</em></p>
       <ul class="links">${SITE.links.map((l) => `<li><a href="${l.href}"${ext(l.href)}>${l.label}</a></li>`).join("")}</ul>
-      <ul class="links">
-        ${SITE.pages.map((p) => `<li><a href="${p.href}">${p.label.replace(/^\d+\.\s*/, "")}</a></li>`).join("")}
-        <li><a href="#">↑ Back to top</a></li>
-      </ul>
+      <div class="plants" id="plants"></div>
       <p class="copy">© ${new Date().getFullYear()} Xiaoyan (Rosanna) Zhou</p>`;
   }
 
