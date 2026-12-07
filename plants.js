@@ -139,6 +139,13 @@
       <feColorMatrix in="rim" type="matrix" values="0.62 0 0 0 0  0 0.62 0 0 0  0 0 0.62 0 0  0 0 0 0.45 0" result="rimDark"/>
       <feMerge><feMergeNode in="paint"/><feMergeNode in="rimDark"/></feMerge>
     </filter>
+    <filter id="pl-wc3" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="7" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="2" xChannelSelector="R" yChannelSelector="G" result="wob"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="1" seed="2" result="fine"/>
+      <feColorMatrix in="fine" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 0 0 0 1.45" result="grain"/>
+      <feComposite in="wob" in2="grain" operator="in"/>
+    </filter>
     <filter id="pl-wc2" filterUnits="userSpaceOnUse" x="-60" y="-80" width="620" height="360" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="7" result="warp"/>
       <feDisplacementMap in="SourceGraphic" in2="warp" scale="2" xChannelSelector="R" yChannelSelector="G" result="wob"/>
@@ -216,8 +223,8 @@
   // ---------- flower cluster (hangs toward +x; side -1 mirrors it) ----------
   const PEDICELS = [[12, 2, 9, 11], [15, 3, 19, 12], [18, 9, 14, 19], [19, 14, 23, 21], [19, 15, 17, 26]];
   function makeCluster(parent) {
-    const g = E("g", { filter: "url(#pl-wc2)" }, parent);
-    const stalk = E("path", { d: "M0,0 Q9,-5 15,3 Q19,9 19,15", fill: "none", stroke: "#cf9093", "stroke-width": 1.3, "stroke-linecap": "round" }, g);
+    const g = E("g", { filter: "url(#pl-wc3)" }, parent);
+    const stalk = E("path", { d: "M0,0 Q9,-5 15,3 Q19,9 19,15", pathLength: 1, "stroke-dasharray": 1, fill: "none", stroke: "#cf9093", "stroke-width": 1.3, "stroke-linecap": "round" }, g);
     const blooms = PEDICELS.map(([x1, y1, x2, y2]) => {
       E("line", { x1, y1, x2, y2, stroke: "#d39a9c", "stroke-width": 0.9 }, g);
       const fg = E("g", {}, g);
@@ -291,7 +298,7 @@
       st.el.setAttribute("d", `M${q[0].toFixed(2)},${q[1].toFixed(2)} Q${c1[0].toFixed(2)},${c1[1].toFixed(2)} ${end[0].toFixed(2)},${end[1].toFixed(2)}`);
       st.q = q;
       st.leaves.forEach((lf) => {
-        const [x, y] = at(q, lf.t);
+        const [x, y] = at(q, lf.isNew ? Math.min(lf.t, v) : lf.t);
         if (lf.node) { lf.node.setAttribute("cx", x.toFixed(2)); lf.node.setAttribute("cy", y.toFixed(2)); }
         const gs = lf.grow ? lerp(1, lf.grow, P.g) : 1;
         let sx = gs, sy = gs, rot = lf.a + wig(lf.phase);
@@ -330,8 +337,7 @@
       const ps = outCubic(clamp((tg - base) / 0.5));
       hide(c.el, ps <= 0);
       c.el.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${c.side} 1) rotate(${(wig(ci * 2) * 0.6).toFixed(2)})`);
-      c.stalk.setAttribute("stroke-dasharray", "40");
-      c.stalk.setAttribute("stroke-dashoffset", (40 * (1 - ps)).toFixed(2));
+      c.stalk.setAttribute("stroke-dashoffset", (1 - ps).toFixed(3));
       c.blooms.forEach((b, j) => {
         const pb = pop(clamp((tg - base - 0.25 - j * 0.08) / 0.55));
         hide(b.el, pb <= 0);
