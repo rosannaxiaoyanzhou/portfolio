@@ -53,7 +53,8 @@ window.PROJECTS = [
     "title": "Common Ground",
     "badge": "Vibe coding",
     "description": "A symbol font for reading and speaking across languages, with a searchable dictionary and a keyboard.",
-    "cover": "assets/projects/common-ground.jpg",
+    "cover": "assets/projects/common-ground-mockup.jpg",
+    "video": "assets/projects/common-ground.mp4",
     "url": "https://rosannaxiaoyanzhou.github.io/common-ground-language/",
     "meta": [
       {
