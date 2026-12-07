@@ -1,6 +1,7 @@
 // Projects shown on My Work (index.html), in order.
 // To add one, copy a block between { } and change the values.
 // "cover" is the image; add "video" too for a looping silent thumbnail.
+// "hidden": true takes a project off the page without deleting it.
 window.PROJECTS = [
   {
     "id": "loft-design",
@@ -73,6 +74,7 @@ window.PROJECTS = [
   },
   {
     "id": "moka-eva",
+    "hidden": true,
     "title": "Moka Eva",
     "badge": "UX case study",
     "description": "UX for an AI recruiting assistant that helps hiring teams find and review candidates.",

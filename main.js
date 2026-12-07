@@ -3,7 +3,7 @@
 // The lists are plain scripts, not fetched JSON, so the site also works when index.html is opened directly.
 
 const grid = document.getElementById("grid");
-const items = window[grid.dataset.source || "PROJECTS"] || [];
+const items = (window[grid.dataset.source || "PROJECTS"] || []).filter((p) => !p.hidden);
 
 function el(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
