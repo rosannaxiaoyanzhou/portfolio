@@ -1,4 +1,4 @@
-// Projects shown on My Work (index.html), in order.
+// Projects shown on Projects (index.html), in order.
 // To add one, copy a block between { } and change the values.
 // "cover" is the image; add "video" too for a looping silent thumbnail.
 // "hidden": true takes a project off the page without deleting it.
@@ -13,8 +13,8 @@ window.PROJECTS = [
     "url": "https://www.loft.design/",
     "meta": [
       {
-        "value": "Web designer",
-        "label": "Role"
+        "value": "1 month",
+        "label": "Timeline"
       },
       {
         "value": "Website revamp",
@@ -36,8 +36,8 @@ window.PROJECTS = [
     "url": "https://open.spotify.com/show/033U6cWUim9OcXLLJJEPEn",
     "meta": [
       {
-        "value": "Brand designer",
-        "label": "Role"
+        "value": "2 months",
+        "label": "Timeline"
       },
       {
         "value": "Podcast",
@@ -59,8 +59,8 @@ window.PROJECTS = [
     "url": "https://rosannaxiaoyanzhou.github.io/common-ground-language/",
     "meta": [
       {
-        "value": "Design + code",
-        "label": "Role"
+        "value": "2 weeks",
+        "label": "Timeline"
       },
       {
         "value": "Symbol font",
@@ -105,8 +105,8 @@ window.PROJECTS = [
     "url": "https://www.ivandominguez.xyz/",
     "meta": [
       {
-        "value": "Design + code",
-        "label": "Role"
+        "value": "2 weeks",
+        "label": "Timeline"
       },
       {
         "value": "Photo book",

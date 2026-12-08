@@ -7,9 +7,9 @@ const SITE = {
   bio: `I design products that align user value with business impact, and lately I build them too.
         Previously designed web &amp; brand at <a href="https://www.loft.design/" target="_blank" rel="noopener">Loft&nbsp;Design</a>.`,
   pages: [
-    { href: "index.html", label: "01. My work" },
-    { href: "about.html", label: "02. About me" },
-    { href: "playground.html", label: "03. Playground" },
+    { href: "index.html", label: "Projects" },
+    { href: "about.html", label: "About" },
+    { href: "playground.html", label: "Garden" },
   ],
   links: [
     { href: "mailto:xz3226@nyu.edu", label: "Email" },
@@ -44,7 +44,7 @@ const SITE = {
           <ul>${nav}</ul>
         </nav>
         <div class="outbound">
-          <p class="label">Outbound</p>
+          <p class="label">Find me at...</p>
           <p>${outbound}</p>
         </div>
       </div>`;
