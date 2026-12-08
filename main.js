@@ -17,21 +17,51 @@ function el(tag, attrs = {}, children = []) {
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Phones (iOS Safari especially) only autoplay a video that is muted and inline
+// before its source loads, and may still refuse (Low Power Mode, Data Saver).
+// So: set those first, start each video with play() when it scrolls into view,
+// pause it when it leaves, and retry blocked ones on the visitor's first tap.
+const videos = [];
+const blocked = new Set();
+
+function tryPlay(video) {
+  const p = video.play();
+  if (p && p.catch) p.then(() => blocked.delete(video), () => blocked.add(video));
+}
+
+const watcher = "IntersectionObserver" in window && new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (e.isIntersecting) tryPlay(e.target);
+    else e.target.pause();
+  }
+}, { rootMargin: "100px 0px" });
+
+function retryBlocked() {
+  blocked.forEach((v) => tryPlay(v));
+}
+["touchend", "click", "keydown"].forEach((ev) =>
+  document.addEventListener(ev, retryBlocked, { passive: true })
+);
+
 function renderVideo(p) {
-  const video = el("video", {
-    src: p.video,
-    poster: p.cover,
-    "aria-label": `${p.title} preview`,
-    muted: "",
-    loop: "",
-    playsinline: "",
-    preload: "metadata",
-  });
-  video.muted = true; // needed for autoplay in every browser
+  const video = document.createElement("video");
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.loop = true;
+  video.setAttribute("muted", "");
+  video.setAttribute("playsinline", "");
+  video.setAttribute("webkit-playsinline", "");
+  video.setAttribute("loop", "");
+  video.setAttribute("aria-label", `${p.title} preview`);
+  video.poster = p.cover;
+  video.preload = "metadata";
   if (!reduceMotion) {
     video.autoplay = true;
     video.setAttribute("autoplay", "");
+    videos.push(video);
   }
+  video.src = p.video;
   return video;
 }
 
@@ -66,4 +96,5 @@ if (!items.length) {
     card.style.animationDelay = `${i * 80}ms`;
     grid.append(card);
   });
+  videos.forEach((v) => (watcher ? watcher.observe(v) : tryPlay(v)));
 }
