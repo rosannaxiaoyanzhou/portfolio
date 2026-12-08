@@ -5,6 +5,9 @@ const SITE = {
   name: "Rosanna Zhou",
   kicker: "Product Designer who ships the code",
   bio: `I'm a product designer with a deep care for visual aesthetics. Recently I've been building + crafting...`,
+  // Local time shown under the status line. Set city to "" to hide it.
+  city: "Providence",
+  timeZone: "America/New_York",
   // Status line at the bottom of the sidebar. Set to "" to hide it.
   now: `Listening to <a href="https://www.youtube.com/watch?v=6HWHRP2rZqE" target="_blank" rel="noopener">Shoot</a> by <em>No Na</em>`,
   pages: [
@@ -49,7 +52,20 @@ const SITE = {
           <p>${outbound}</p>
         </div>
       </div>
-      ${SITE.now ? `<p class="sidebar-now"><span class="dot" aria-hidden="true"></span>${SITE.now}</p>` : ""}`;
+      ${SITE.now || SITE.city ? `<div class="sidebar-now">
+        ${SITE.now ? `<p><span class="dot" aria-hidden="true"></span>${SITE.now}</p>` : ""}
+        ${SITE.city ? `<p class="local-time">${SITE.city}, <time id="local-time"></time></p>` : ""}
+      </div>` : ""}`;
+
+    const clock = document.getElementById("local-time");
+    if (clock) {
+      const fmt = new Intl.DateTimeFormat("en-US", {
+        timeZone: SITE.timeZone, hour: "numeric", minute: "2-digit", second: "2-digit",
+      });
+      const tick = () => { clock.textContent = fmt.format(new Date()); };
+      tick();
+      setInterval(tick, 1000);
+    }
   }
 
   const footer = document.getElementById("footer");

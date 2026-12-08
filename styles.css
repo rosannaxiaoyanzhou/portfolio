@@ -119,6 +119,7 @@ ul { list-style: none; }
   background: #2ec27e;
   vertical-align: 1px;
 }
+.sidebar-now .local-time { margin-top: 4px; padding-left: 13px; font-variant-numeric: tabular-nums; }
 .sidebar-now a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 .sidebar-now a:hover { color: var(--accent); }
 
