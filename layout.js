@@ -3,9 +3,10 @@
 
 const SITE = {
   name: "Rosanna Zhou",
-  kicker: "Product designer · Vibe coder",
-  bio: `I design products that align user value with business impact, and lately I build them too.
-        Previously designed web &amp; brand at <a href="https://www.loft.design/" target="_blank" rel="noopener">Loft&nbsp;Design</a>.`,
+  kicker: "Product Designer who ships the code",
+  bio: `I'm a product designer with a deep care for visual aesthetics. Recently I've been building + crafting...`,
+  // Status line at the bottom of the sidebar. Set to "" to hide it.
+  now: `Listening to <a href="https://www.youtube.com/watch?v=6HWHRP2rZqE" target="_blank" rel="noopener">Shoot</a> by <em>No Na</em>`,
   pages: [
     { href: "index.html", label: "Projects" },
     { href: "about.html", label: "About" },
@@ -47,7 +48,8 @@ const SITE = {
           <p class="label">Find me at...</p>
           <p>${outbound}</p>
         </div>
-      </div>`;
+      </div>
+      ${SITE.now ? `<p class="sidebar-now"><span class="dot" aria-hidden="true"></span>${SITE.now}</p>` : ""}`;
   }
 
   const footer = document.getElementById("footer");
