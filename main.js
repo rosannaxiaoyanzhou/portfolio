@@ -69,11 +69,10 @@ function renderCard(p) {
   // A project can have a "video" (silent loop) with "cover" as its still image
   const media = p.video ? renderVideo(p) : el("img", { src: p.cover, alt: `${p.title} preview`, loading: "lazy" });
   const frame = el("div", { class: "frame" }, [media]);
-  const head = el("div", { class: "card-head" }, [
-    el("h2", { class: "card-title", text: p.title }),
-    el("span", { class: "badge", text: p.badge }),
-  ]);
-  const children = [frame, head, el("p", { class: "card-desc", text: p.description })];
+  const headKids = [el("h2", { class: "card-title", text: p.title })];
+  if (p.badge) headKids.push(el("span", { class: "badge", text: p.badge }));
+  const children = [frame, el("div", { class: "card-head" }, headKids)];
+  if (p.description) children.push(el("p", { class: "card-desc", text: p.description }));
   if (p.meta && p.meta.length) {
     children.push(
       el("div", { class: "meta" }, p.meta.map((m) =>
@@ -88,13 +87,39 @@ function renderCard(p) {
   return el("a", attrs, children);
 }
 
+// Garden: masonry of videos at their own shape, with a small caption
+function renderGardenItem(p) {
+  const media = p.video ? renderVideo(p) : el("img", { src: p.cover, alt: p.title, loading: "lazy" });
+  // "size": [width, height] reserves the right space before the video loads
+  if (p.size) media.style.aspectRatio = `${p.size[0]} / ${p.size[1]}`;
+  const kids = [el("div", { class: "garden-media" + (p.outline ? " outline" : "") }, [media])];
+  if (p.kicker) kids.push(el("p", { class: "garden-kicker", text: p.kicker }));
+  if (p.title) kids.push(el("p", { class: "garden-title", text: p.title }));
+  return el("figure", { class: "garden-item reveal" + (p.wide ? " wide" : "") }, kids);
+}
+const isGarden = grid && grid.dataset.layout === "masonry";
+
 if (!items.length) {
   grid.replaceWith(el("p", { class: "empty", text: grid.dataset.empty || "Nothing here yet." }));
 } else {
   items.forEach((p, i) => {
-    const card = renderCard(p);
+    const card = isGarden ? renderGardenItem(p) : renderCard(p);
     card.style.animationDelay = `${i * 80}ms`;
     grid.append(card);
   });
   videos.forEach((v) => (watcher ? watcher.observe(v) : tryPlay(v)));
+  if (isGarden) layoutGarden();
+}
+
+// Garden masonry: each item spans as many 1px rows as it is tall (+ gap below)
+function layoutGarden() {
+  const GAP = 28;
+  const fit = () => grid.querySelectorAll(".garden-item").forEach((it) => {
+    it.style.gridRowEnd = "span 1";
+    it.style.gridRowEnd = `span ${Math.ceil(it.getBoundingClientRect().height + GAP)}`;
+  });
+  fit();
+  window.addEventListener("resize", fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+  grid.querySelectorAll("video, img").forEach((m) => m.addEventListener(m.tagName === "VIDEO" ? "loadedmetadata" : "load", fit));
 }

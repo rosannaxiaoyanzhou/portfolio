@@ -219,6 +219,28 @@ ul { list-style: none; }
 
 .empty { color: var(--muted); }
 
+/* ---------- Garden (masonry of videos) ---------- */
+/* Grid with 1px rows; main.js sets each item's row span from its height. */
+.garden {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1px;
+  grid-auto-flow: dense;
+  column-gap: 12px;
+}
+.garden-item { margin: 0; align-self: start; }
+.garden-item.wide { grid-column: span 2; }
+.garden-media { overflow: hidden; border-radius: 6px; }
+.garden-media.outline { border: 1px solid var(--line); }
+.garden-media video, .garden-media img { display: block; width: 100%; height: auto; object-fit: cover; }
+.garden-kicker { margin-top: 10px; font-size: 13px; color: var(--faint); }
+.garden-title { margin-top: 2px; font-size: 15px; line-height: 1.35; color: var(--ink); }
+@media (max-width: 1000px) { .garden { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .garden { grid-template-columns: 1fr; }
+  .garden-item.wide { grid-column: auto; }
+}
+
 /* ---------- Page headers (About, Playground) ---------- */
 .page-head { max-width: 680px; margin-bottom: 28px; }
 .page-head h1 { font-family: var(--sans); font-weight: 500; font-size: clamp(40px, 5vw, 60px); line-height: 1.05; }
@@ -304,7 +326,8 @@ html.pl-watering, html.pl-watering * { cursor: none !important; }
 @keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .card:hover { transform: translateY(-4px); }
 .card.no-link:hover { transform: none; }
-.card.no-link:hover .frame img { transform: none; }
+.card.no-link:hover .frame img, .card.no-link:hover .frame video { transform: none; }
+.card.no-link { cursor: default; }
 
 /* ---------- Case study (moka-eva.html) ---------- */
 .case {

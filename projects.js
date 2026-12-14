@@ -8,7 +8,7 @@ window.PROJECTS = [
     "title": "Moka Eva",
     "badge": "UX case study",
     "description": "UX for an AI recruiting assistant that helps hiring teams find and review candidates.",
-    "cover": "https://framerusercontent.com/images/Jh25ko2NFowhokZ7uOXcQJtCIQ.gif",
+    "cover": "assets/moka-eva/runthrough.gif",
     "url": "moka-eva.html",
     "meta": [
       {
