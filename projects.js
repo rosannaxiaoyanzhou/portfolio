@@ -4,6 +4,28 @@
 // "hidden": true takes a project off the page without deleting it.
 window.PROJECTS = [
   {
+    "id": "moka-eva",
+    "title": "Moka Eva",
+    "badge": "UX case study",
+    "description": "UX for an AI recruiting assistant that helps hiring teams find and review candidates.",
+    "cover": "https://framerusercontent.com/images/Jh25ko2NFowhokZ7uOXcQJtCIQ.gif",
+    "url": "moka-eva.html",
+    "meta": [
+      {
+        "value": "UX designer",
+        "label": "Role"
+      },
+      {
+        "value": "AI recruiting",
+        "label": "Focus"
+      },
+      {
+        "value": "Shipped",
+        "label": "Status"
+      }
+    ]
+  },
+  {
     "id": "loft-design",
     "title": "Loft Design Website Revamp",
     "badge": "Internship",
@@ -68,29 +90,6 @@ window.PROJECTS = [
       },
       {
         "value": "Live",
-        "label": "Status"
-      }
-    ]
-  },
-  {
-    "id": "moka-eva",
-    "hidden": true,
-    "title": "Moka Eva",
-    "badge": "UX case study",
-    "description": "UX for an AI recruiting assistant that helps hiring teams find and review candidates.",
-    "cover": "assets/projects/moka-eva.jpg",
-    "url": "",
-    "meta": [
-      {
-        "value": "UX designer",
-        "label": "Role"
-      },
-      {
-        "value": "AI recruiting",
-        "label": "Focus"
-      },
-      {
-        "value": "Shipped",
         "label": "Status"
       }
     ]

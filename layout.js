@@ -23,7 +23,8 @@ const SITE = {
 };
 
 (function () {
-  const here = location.pathname.split("/").pop() || "index.html";
+  let here = location.pathname.split("/").pop() || "index.html";
+  if (document.querySelector(".case")) here = "index.html";
   const ext = (href) => (/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : "");
 
   const nav = SITE.pages

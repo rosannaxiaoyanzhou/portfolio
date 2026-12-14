@@ -306,6 +306,216 @@ html.pl-watering, html.pl-watering * { cursor: none !important; }
 .card.no-link:hover { transform: none; }
 .card.no-link:hover .frame img { transform: none; }
 
+/* ---------- Case study (moka-eva.html) ---------- */
+.case {
+  --cs-ink: #000;
+  --cs-body: rgba(5, 5, 5, 0.62);
+  --cs-label: #6d6d6d;
+  max-width: 930px;
+  font-family: "Inter", var(--sans);
+  font-optical-sizing: auto;
+  color: var(--cs-ink);
+}
+.cs-hero { padding-top: 24px; }
+.cs-title { font-size: clamp(44px, 6vw, 64px); font-weight: 500; line-height: 1.2; letter-spacing: -0.04em; }
+.cs-summary { max-width: 800px; margin-top: 20px; font-size: 16px; line-height: 26px; letter-spacing: -0.1px; color: var(--cs-ink); }
+.cs-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.cs-tags li {
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  border-radius: 999px;
+}
+.tag-blue { background: #e4f2fd; color: #0b4f8a; }
+.tag-pink { background: #fde7ee; color: #9b1d48; }
+.cs-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 180px));
+  gap: 16px;
+  margin-top: 32px;
+}
+.cs-meta dt { font-size: 14px; line-height: 19.6px; letter-spacing: -0.02em; text-transform: uppercase; color: var(--cs-label); }
+.cs-meta dd { margin-top: 4px; font-size: 16px; line-height: 26px; letter-spacing: -0.1px; color: var(--cs-body); }
+
+.cs-media { margin-top: 48px; border-radius: 4px; overflow: hidden; }
+.cs-media img, .cs-media video { display: block; width: 100%; height: auto; }
+.cs-placeholder {
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--line);
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
+.cs-section { margin-top: 120px; }
+.cs-eyebrow {
+  font-family: "Poppins", var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cs-ink);
+}
+.cs-heading { margin-top: 12px; font-size: clamp(26px, 3.2vw, 34px); font-weight: 500; line-height: 1.24; letter-spacing: -0.024em; }
+.cs-text { margin-top: 20px; font-size: 16px; line-height: 26px; letter-spacing: -0.1px; color: var(--cs-body); }
+.cs-text + .cs-text { margin-top: 14px; }
+.cs-text strong { font-weight: 600; color: var(--cs-ink); }
+.cs-section .cs-media { margin-top: 32px; }
+
+.cs-next { margin-top: 140px; padding-top: 28px; border-top: 1px solid var(--line); }
+.cs-next a {
+  display: inline-flex;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: clamp(26px, 3.2vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.024em;
+  text-decoration: none;
+}
+.cs-next a span { transition: transform 0.25s; }
+.cs-next a:hover span { transform: translateX(6px); }
+
+.cs-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 32px 1fr 32px 1fr;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 32px;
+  font-family: "Poppins", var(--sans);
+}
+.cs-steps > li:not(.cs-step-arrow) {
+  padding: 28px 24px;
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 12px;
+}
+.cs-step-num { font-size: 14px; font-weight: 600; color: #2f6fe4; }
+.cs-steps h3 { margin-top: 14px; font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; color: #111; }
+.cs-steps p { margin-top: 12px; font-size: 14.5px; line-height: 1.6; color: #6d6d6d; }
+.cs-step-arrow { position: relative; }
+.cs-step-arrow::before {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 10px; height: 10px;
+  border-top: 2px solid #2f6fe4;
+  border-right: 2px solid #2f6fe4;
+  transform: translate(-70%, -50%) rotate(45deg);
+}
+@media (max-width: 760px) {
+  .cs-steps { grid-template-columns: 1fr; }
+  .cs-step-arrow { height: 24px; }
+  .cs-step-arrow::before { transform: translate(-50%, -70%) rotate(135deg); }
+}
+
+.cs-criteria {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1.15fr);
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  font-family: "Poppins", var(--sans);
+}
+.cs-crit-col { align-self: stretch; display: flex; flex-direction: column; }
+.cs-crit-label { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: #9a9ca3; margin-bottom: 12px; }
+.cs-crit-box {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 12px;
+}
+.cs-crit-box li { padding: 6px 12px; font-size: 13px; white-space: nowrap; color: #333; border: 1px solid #e2e2e2; border-radius: 6px; }
+.cs-crit-box li.is-new { color: #2f6fe4; border-color: #2f6fe4; background: #f3f7ff; }
+.cs-crit-box li.is-empty { color: #b3b3b3; border-style: dashed; }
+.cs-crit-arrow { text-align: center; padding-top: 28px; }
+.cs-crit-arrow span { display: block; position: relative; height: 2px; margin: 0 6px; background: #8e96a3; }
+.cs-crit-arrow span::after {
+  content: ""; position: absolute; right: 0; top: 50%;
+  width: 9px; height: 9px;
+  border-top: 2px solid #8e96a3; border-right: 2px solid #8e96a3;
+  transform: translate(-1px, -50%) rotate(45deg);
+}
+.cs-crit-arrow p { margin-top: 14px; font-size: 13px; line-height: 1.5; color: #6d6d6d; }
+@media (max-width: 760px) {
+  .cs-criteria { grid-template-columns: 1fr; }
+  .cs-crit-arrow { padding: 0 0 8px; }
+  .cs-crit-arrow span { width: 2px; height: 32px; margin: 0 auto; }
+  .cs-crit-arrow span::after { right: auto; top: auto; bottom: 0; left: 50%; transform: translate(-50%, -1px) rotate(135deg); }
+}
+
+.cs-flat { background: none; border-radius: 0; }
+
+/* Loop diagram (Product decision) */
+.cs-flow { margin-top: 32px; overflow-x: auto; }
+.cs-flow svg { display: block; width: 100%; min-width: 640px; height: auto; font-family: "Poppins", var(--sans); }
+.cs-flow text { text-anchor: middle; dominant-baseline: central; }
+.fl-group { fill: none; stroke: #e2e2e2; stroke-width: 2; }
+.fl-num { text-anchor: start !important; font-size: 20px; font-weight: 600; fill: #5b8def; }
+.fl-node rect { fill: #fff; stroke: #e2e2e2; stroke-width: 2; transition: fill 0.35s, stroke 0.35s; }
+.fl-node text { font-size: 24px; font-weight: 500; fill: #4a4f5a; transition: fill 0.35s; }
+.fl-node.on rect { fill: #eef3fd; stroke: #7aa2ee; }
+.fl-node.on text { fill: #1f2a44; }
+.fl-arrow path { fill: none; stroke: #9aa1ad; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.35s; }
+.fl-arrow.on path { stroke: #5b8def; }
+.fl-ask rect { fill: #f3f7ff; stroke: #9dbaf2; stroke-width: 2; transition: fill 0.35s, stroke 0.35s; }
+.fl-ask text { font-size: 21px; font-weight: 500; fill: #5b8def; }
+.fl-dash, .fl-dash-head { fill: none; stroke: #9dbaf2; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.fl-dash { stroke-dasharray: 8 7; }
+.fl-ask.on rect { fill: #e6eefd; stroke: #5b8def; }
+.fl-ask.on .fl-dash { stroke: #5b8def; animation: fl-march 0.8s linear infinite; }
+.fl-ask.on .fl-dash-head { stroke: #5b8def; }
+@keyframes fl-march { to { stroke-dashoffset: -30; } }
+.fl-loop-line { fill: none; stroke: #9aa1ad; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.fl-loop text { font-size: 21px; fill: #9aa1ad; }
+.fl-loop-line, .fl-loop text { transition: stroke 0.35s, fill 0.35s; }
+.fl-loop.on .fl-loop-line { stroke: #5b8def; }
+.fl-loop.on text { fill: #5b8def; }
+
+.cs-text-after { margin-top: 32px; }
+.cs-deck-link {
+  display: inline-block;
+  margin-top: 16px;
+  padding-bottom: 2px;
+  font-size: 16px;
+  color: var(--cs-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--cs-ink);
+}
+.cs-deck-link span { display: inline-block; transition: transform 0.2s; }
+.cs-deck-link:hover span { transform: translate(2px, -2px); }
+
+/* Hero GIF: show only the app window, not the gradient around it */
+.cs-hero-crop {
+  position: relative;
+  aspect-ratio: 1458 / 902;
+  border: 1px solid #e2e2e2;
+  border-radius: 12px;
+}
+.cs-hero-crop img {
+  position: absolute;
+  width: 124.9%;
+  max-width: none;
+  left: -12.41%;
+  top: -13.08%;
+}
+/* These GIFs sit on #fcfcfc; lift it to pure white */
+.cs-whiten img { filter: brightness(1.013); }
+
+@media (max-width: 760px) {
+  .cs-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-section { margin-top: 80px; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
   .grid { grid-template-columns: 1fr; }

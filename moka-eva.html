@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moka Eva | Rosanna Zhou</title>
+  <meta name="description" content="Moka Eva: UX for an AI recruiting assistant. A case study by Rosanna Zhou." />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,500;1,600&family=Inter:opsz,wght@14..32,400..600&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <article class="case">
+        <header class="cs-hero reveal">
+          <h1 class="cs-title">Moka Eva</h1>
+          <p class="cs-summary">Eva is an AI recruiter that screens candidates before a human does. I designed the calibration system that lets recruiters teach it what they&#39;re looking for without having to write it down first. Shipped 0→1 in four months — 43% adoption, 54% day-1 retention.</p>
+          <ul class="cs-tags">
+            <li class="tag-blue">AI hiring agent</li>
+            <li class="tag-pink">SaaS</li>
+          </ul>
+          <dl class="cs-meta">
+            <div><dt>Company</dt><dd>Moka HR</dd></div>
+            <div><dt>Role</dt><dd>UX Designer</dd></div>
+            <div><dt>Tools</dt><dd>Figma</dd></div>
+            <div><dt>Time</dt><dd>Sep 2025 – Jan 2026</dd></div>
+          </dl>
+          <figure class="cs-media cs-hero-crop"><img src="https://framerusercontent.com/images/Jh25ko2NFowhokZ7uOXcQJtCIQ.gif" alt="Moka Eva welcome screen" /></figure>
+          <a class="cs-deck-link" href="https://www.figma.com/proto/g1WEBkLxkmzgz1G6M1CC67/moka-presentation?node-id=6-1639&amp;page-id=0%3A1&amp;t=753DeF7OO3Dq5dJd-1" target="_blank" rel="noopener">See the presentation of the project here <span aria-hidden="true">↗</span></a>
+        </header>
+
+      <section class="cs-section reveal">
+        <p class="cs-eyebrow">Context</p>
+        <h2 class="cs-heading">An enterprise HR vendor needed a product that didn&#39;t feel enterprise.</h2>
+        <p class="cs-text">Moka serves companies like Nvidia, Tesla and DJI with a full HR suite. To differentiate in a crowded market they bet on Eva, a lightweight, AI-first recruiting tool. I joined as founding product designer and shipped it in four months.</p>
+        <ol class="cs-steps">
+          <li><span class="cs-step-num">01</span><h3>New market</h3><p>Independent recruiters and small agencies in North America</p></li>
+          <li class="cs-step-arrow" aria-hidden="true"></li>
+          <li><span class="cs-step-num">02</span><h3>Lower barrier</h3><p>AI-first, without the weight of an enterprise suite</p></li>
+          <li class="cs-step-arrow" aria-hidden="true"></li>
+          <li><span class="cs-step-num">03</span><h3>Convert</h3><p>Build habits that lead to Moka&#39;s full platform</p></li>
+        </ol>
+      </section>
+
+      <section class="cs-section reveal">
+        <p class="cs-eyebrow">User research</p>
+        <h2 class="cs-heading">The hard part isn&#39;t screening candidates. It&#39;s knowing what you&#39;re screening for.</h2>
+        <p class="cs-text">Recruiters sit between candidates and hiring managers. In interviews the same three struggles came up: turning a vague request into clear criteria, judging fit with confidence, and getting through manual evaluation fast enough to matter.</p>
+        <figure class="cs-media"><img src="https://framerusercontent.com/images/ZXvSSW655TK8MpkLwjuDEJNBk.svg" alt="User research" loading="lazy" /></figure>
+      </section>
+
+      <section class="cs-section reveal">
+        <p class="cs-eyebrow">Insight</p>
+        <h2 class="cs-heading">Recruiters can&#39;t name their criteria until they see a candidate.</h2>
+        <p class="cs-text">Criteria aren't static. They're <strong>implicit</strong>: recruiters can't articulate what they want until a real profile is in front of them. They <strong>evolve</strong> as the review goes on. And they're <strong>multidimensional</strong>.</p>
+        <p class="cs-text">So Eva had two jobs: help recruiters find criteria they couldn't name yet, and help them trust a match once they saw one.</p>
+        <div class="cs-criteria">
+          <div class="cs-crit-col">
+            <p class="cs-crit-label">What they could name</p>
+            <ul class="cs-crit-box">
+              <li>UX designer</li><li>3 to 5 years</li><li>Fintech</li><li>SF Bay Area</li>
+            </ul>
+          </div>
+          <div class="cs-crit-arrow" aria-hidden="true"><span></span><p>After reviewing<br />3 real candidates</p></div>
+          <div class="cs-crit-col">
+            <p class="cs-crit-label">What they actually meant</p>
+            <ul class="cs-crit-box">
+              <li>UX designer</li><li>3 to 5 years</li><li>SF Bay Area</li>
+              <li class="is-new">Fintech preferred, not required</li>
+              <li class="is-new">4 of 5 required is enough</li>
+              <li class="is-empty">Your third criterion</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section reveal">
+        <p class="cs-eyebrow">Product decision</p>
+        <h2 class="cs-heading">If criteria can&#39;t be declared, they have to be discovered.</h2>
+        <p class="cs-text">This reframed the product. Instead of a form asking recruiters to define requirements upfront, Eva had to be a loop: the recruiter and the AI arriving at the criteria together, one decision at a time.</p>
+        <p class="cs-text">The loop runs in three steps. Eva reads the job description and proposes initial criteria. It presents candidates one at a time, and every accept or reject sharpens the model. Then it asks for correction where it's still unsure.</p>
+        <figure class="cs-flow" aria-label="Eva's loop: 01 hiring brief, then 02 show one candidate, accept or reject, sharpen criteria, and repeat with the next candidate. 03: Eva asks when it is unsure.">
+          <svg viewBox="80 95 1800 480" role="img" aria-hidden="true">
+            <rect class="fl-group" x="504" y="108" width="1361" height="454" rx="24"/>
+            <text class="fl-num" x="100" y="302">01</text>
+            <text class="fl-num" x="546" y="162">02</text>
+            <text class="fl-num" x="1280" y="162">03</text>
+            <g class="fl-node " data-part="brief"><rect x="100" y="325" width="295" height="86" rx="12"/><text x="247.5" y="369">Hiring brief</text></g>
+            <g class="fl-arrow" data-part="a0"><path d="M415 368H488"/><path d="M476 356L488 368L476 380"/></g>
+            <g class="fl-node " data-part="show"><rect x="565" y="325" width="341" height="86" rx="12"/><text x="735.5" y="369">Show one candidate</text></g>
+            <g class="fl-arrow" data-part="a1"><path d="M906 368H1000"/><path d="M988 356L1000 368L988 380"/></g>
+            <g class="fl-node " data-part="accept"><rect x="1014" y="325" width="341" height="86" rx="12"/><text x="1184.5" y="369">Accept or reject</text></g>
+            <g class="fl-arrow" data-part="a2"><path d="M1355 368H1448"/><path d="M1436 356L1448 368L1436 380"/></g>
+            <g class="fl-node " data-part="sharpen"><rect x="1463" y="325" width="341" height="86" rx="12"/><text x="1633.5" y="369">Sharpen criteria</text></g>
+            <g class="fl-ask" data-part="ask">
+              <path class="fl-dash" d="M1185 325V221Q1185 207 1199 207H1280"/>
+              <path class="fl-dash" d="M1540 207H1620Q1634 207 1634 221V313"/>
+              <path class="fl-dash-head" d="M1622 299L1634 313L1646 299"/>
+              <rect x="1280" y="179" width="260" height="56" rx="10"/>
+              <text x="1410" y="208">Eva asks when unsure</text>
+            </g>
+            <g class="fl-loop" data-part="loop">
+              <path class="fl-loop-line" d="M1634 411V486Q1634 500 1620 500H1290"/>
+              <path class="fl-loop-line" d="M1080 500H750Q736 500 736 486V415"/>
+              <path class="fl-loop-line" d="M722 431L736 415L750 431"/>
+              <text x="1185" y="502">next candidate</text>
+            </g>
+          </svg>
+        </figure>
+      </section>
+
+      <section class="cs-section reveal">
+        <p class="cs-eyebrow">Step 01 · Intake</p>
+        <h2 class="cs-heading">Guidance should arrive inside the writing, not before it.</h2>
+        <p class="cs-text">Recruiters enter a job description and Eva extracts a structured hiring brief. Rather than have them approve AI output as a separate step, I put the assist inline, a magic wand offering support mid-sentence, so recruiters keep control of the words.</p>
+        <figure class="cs-media"><img src="https://framerusercontent.com/images/6BXKVyq6AsLWBtBWgP0g6IE.gif" alt="Step 01 · Intake" loading="lazy" /></figure>
+        <p class="cs-text cs-text-after">I compared tabs, forms and an editable document for the brief itself. Tabs split it across screens; forms were too rigid for nuanced criteria. The editable document won.</p>
+        <figure class="cs-media cs-flat"><img src="assets/moka-eva/intake-versions.png" alt="Three intake versions: tabs and filters, a form with checkboxes, and an editable doc (chosen)" loading="lazy" /></figure>
+      </section>
+
+      <section class="cs-section reveal">
+        <p class="cs-eyebrow">Step 02 · Calibration</p>
+        <h2 class="cs-heading">Ten candidates at once got skimmed. One at a time got judged.</h2>
+        <p class="cs-text">Once the brief is set, Eva starts showing candidates. I tested presenting all ten together, it overwhelmed people and they stopped reading closely. One at a time held their attention. After a run of rejections, Eva asks why, turning a dismissal into training data.</p>
+        <figure class="cs-media cs-flat"><img src="assets/moka-eva/calibration-versions.png" alt="Two calibration versions: pick top 3 of 10, and one-by-one review (chosen)" loading="lazy" /></figure>
+      </section>
+
+      <section class="cs-section reveal">
+        <p class="cs-eyebrow">Step 03 · Refinement</p>
+        <h2 class="cs-heading">Most people won&#39;t correct an AI unless it asks.</h2>
+        <p class="cs-text">After calibration, recruiters move to the full candidate list. Waiting for them to volunteer feedback didn't work. The final design has Eva initiate, asking targeted questions in chat, so correcting it feels like answering rather than filing a complaint.</p>
+        <figure class="cs-media"><img src="https://framerusercontent.com/images/8P1RDZAKBlv29KduWhD6OIBhLvk.gif" alt="Step 03 · Refinement" loading="lazy" /></figure>
+      </section>
+
+      <section class="cs-section reveal">
+        <p class="cs-eyebrow">Workspace</p>
+        <h2 class="cs-heading">Eva had to sit beside the work, not in front of it.</h2>
+        <p class="cs-text">Every final screen so far puts Eva on the left and the work on the right. That layout came out of testing. In a full-screen chat, every candidate meant a round trip: open the profile, read it, come back, pick the thread back up.</p>
+        <p class="cs-text">Four of five recruiters preferred the split view. One said it felt like pinning key candidates to a wall and glancing at them while chatting.</p>
+        <figure class="cs-media cs-whiten"><img src="https://framerusercontent.com/images/dkUOB4wTAhN6kdh8tuo8IPqWc.gif" alt="Workspace" loading="lazy" /></figure>
+      </section>
+
+      <section class="cs-section reveal">
+        <p class="cs-eyebrow">Evidence</p>
+        <h2 class="cs-heading">Recruiters didn&#39;t want a rating. They wanted a reason.</h2>
+        <p class="cs-text">Inside the split view, the question became how to present a candidate. Five-star scores tested badly: people wanted to know why someone fit, not how much. Expanded detail views were dense and slow. The answer was qualification highlights paired with an AI summary explaining each match.</p>
+        <figure class="cs-media"><img src="https://framerusercontent.com/images/g701bONuELqr8LsQEK5ZPATuyY.png" alt="Evidence" loading="lazy" /></figure>
+      </section>
+
+      <section class="cs-section reveal">
+        <p class="cs-eyebrow">Outcome</p>
+        <h2 class="cs-heading">Recruiters found a match in two or three rounds instead of giving up.</h2>
+        <p class="cs-text">Eva shipped in four months.</p>
+        <p class="cs-text">The calibration loop closed the gap between what recruiters meant and what the AI returned. The clearest sign: people stopped rejecting their way through the entire list.</p>
+        <figure class="cs-media cs-whiten"><img src="https://framerusercontent.com/images/Z4MMF4cvLyi4EIKg00Uw4iKR8c.gif" alt="Outcome" loading="lazy" /></figure>
+      </section>
+
+      <section class="cs-section reveal">
+        <p class="cs-eyebrow">Reflection</p>
+        <h2 class="cs-heading">A good AI product teaches the user what they actually want.</h2>
+        <p class="cs-text">Eva improves from feedback, but the more interesting effect ran the other way: recruiters came out of calibration understanding their own criteria better than when they went in. That's the bar I'd set now, not just that the system learns, but that the user does.</p>
+        <p class="cs-text">The check I'd build next is the counterweight: if recommendations start skewing toward one demographic, the product should say so before a recruiter has to notice.</p>
+      </section>
+
+        <nav class="cs-next reveal" aria-label="Next case study">
+          <p class="cs-eyebrow">Next</p>
+          <a href="https://www.loft.design/" target="_blank" rel="noopener">Loft Design Website Revamp <span aria-hidden="true">→</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="layout.js"></script>
+  <script src="plants.js"></script>
+  <script src="case.js"></script>
+</body>
+</html>
