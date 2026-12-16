@@ -9,7 +9,7 @@ const SITE = {
   city: "Providence",
   timeZone: "America/New_York",
   // Status line at the bottom of the sidebar. Set to "" to hide it.
-  now: `Listening to <a href="https://www.youtube.com/watch?v=6HWHRP2rZqE" target="_blank" rel="noopener">Shoot</a> by <em>No Na</em>`,
+  now: `Listening to <a href="https://www.youtube.com/watch?v=zLlfsQcp6BU" target="_blank" rel="noopener">Paiwei Back Alley</a> by <em>Vinida</em>`,
   pages: [
     { href: "index.html", label: "Projects" },
     { href: "about.html", label: "About" },
