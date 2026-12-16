@@ -4,7 +4,7 @@
 // "video" plays silently on loop; "cover" is the still shown before it loads.
 // "kicker" is the small grey line above the title, e.g. "2026 / Wearable".
 // "size" is the video's width and height, so the grid doesn't jump while loading.
-// "wide": true makes an item two columns wide.
+// "crop": true lets a tall video be trimmed so it lines up with its neighbours.
 // "outline": true adds a thin grey border (handy for videos with a white background).
 window.PLAYGROUND = [
   {
@@ -13,7 +13,8 @@ window.PLAYGROUND = [
     "title": "Common Ground hair clip",
     "cover": "assets/garden/symbol-clip.jpg",
     "video": "assets/garden/symbol-clip.mp4",
-    "size": [720, 1280]
+    "size": [720, 1280],
+    "crop": true
   },
   {
     "id": "japan-album",
@@ -22,7 +23,6 @@ window.PLAYGROUND = [
     "cover": "assets/garden/japan-album.jpg",
     "video": "assets/garden/japan-album.mp4",
     "size": [1068, 720],
-    "wide": true,
     "outline": true
   },
   {
@@ -32,7 +32,6 @@ window.PLAYGROUND = [
     "cover": "assets/garden/plants.jpg",
     "video": "assets/garden/plants.mp4",
     "size": [1068, 720],
-    "wide": true,
     "outline": true
   },
   {
@@ -42,7 +41,6 @@ window.PLAYGROUND = [
     "cover": "assets/garden/letter-in-a-bottle.jpg",
     "video": "assets/garden/letter-in-a-bottle.mp4",
     "size": [1068, 720],
-    "wide": true,
     "outline": true,
     "url": "https://rosannaxiaoyanzhou.github.io/t-c-final-project/"
   }

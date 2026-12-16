@@ -100,7 +100,9 @@ function renderGardenItem(p) {
     ? [el("a", Object.assign({ class: "garden-link", href: p.url },
         /^https?:/.test(p.url) ? { target: "_blank", rel: "noopener" } : {}), kids)]
     : kids;
-  return el("figure", { class: "garden-item reveal" + (p.wide ? " wide" : "") }, inner);
+  const fig = el("figure", { class: "garden-item reveal" }, inner);
+  if (p.crop && p.size) Object.assign(fig.dataset, { crop: "1", ratio: `${p.size[0]} / ${p.size[1]}` });
+  return fig;
 }
 const isGarden = grid && grid.dataset.layout === "masonry";
 
@@ -116,13 +118,36 @@ if (!items.length) {
   if (isGarden) layoutGarden();
 }
 
-// Garden masonry: each item spans as many 1px rows as it is tall (+ gap below)
+// Garden masonry: three even columns, each item spans as many 1px rows as it
+// is tall (+ gap below). Items marked "crop": true (tall videos) are trimmed so
+// their bottom lines up with the tallest neighbouring column.
 function layoutGarden() {
   const GAP = 28;
-  const fit = () => grid.querySelectorAll(".garden-item").forEach((it) => {
+  const all = () => [...grid.querySelectorAll(".garden-item")];
+  const span = (it) => {
     it.style.gridRowEnd = "span 1";
     it.style.gridRowEnd = `span ${Math.ceil(it.getBoundingClientRect().height + GAP)}`;
-  });
+  };
+  const fit = () => {
+    const items = all();
+    const crops = items.filter((it) => it.dataset.crop);
+    crops.forEach((it) => (it.querySelector("video, img").style.aspectRatio = it.dataset.ratio));
+    items.forEach(span);
+    const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+    if (cols < 2 || !crops.length) return;
+    const others = items.filter((it) => !it.dataset.crop);
+    const target = Math.max(...others.map((it) => it.getBoundingClientRect().bottom));
+    crops.forEach((it) => {
+      const m = it.querySelector("video, img");
+      const r = m.getBoundingClientRect();
+      const h = r.height + target - it.getBoundingClientRect().bottom;
+      // keep the crop gentle: between square and the original tall shape
+      const [w0, h0] = it.dataset.ratio.split(" / ").map(Number);
+      const clamped = Math.min(Math.max(h, r.width), (r.width * h0) / w0);
+      m.style.aspectRatio = `${r.width} / ${clamped}`;
+      span(it);
+    });
+  };
   fit();
   window.addEventListener("resize", fit);
   if (document.fonts) document.fonts.ready.then(fit);

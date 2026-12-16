@@ -229,7 +229,6 @@ ul { list-style: none; }
   column-gap: 12px;
 }
 .garden-item { margin: 0; align-self: start; }
-.garden-item.wide { grid-column: span 2; }
 .garden-media { overflow: hidden; border-radius: 6px; }
 .garden-media.outline { border: 1px solid var(--line); }
 .garden-media video, .garden-media img { display: block; width: 100%; height: auto; object-fit: cover; }
@@ -241,7 +240,6 @@ ul { list-style: none; }
 @media (max-width: 1000px) { .garden { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) {
   .garden { grid-template-columns: 1fr; }
-  .garden-item.wide { grid-column: auto; }
 }
 
 /* ---------- Page headers (About, Playground) ---------- */
