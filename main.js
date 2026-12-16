@@ -94,8 +94,13 @@ function renderGardenItem(p) {
   if (p.size) media.style.aspectRatio = `${p.size[0]} / ${p.size[1]}`;
   const kids = [el("div", { class: "garden-media" + (p.outline ? " outline" : "") }, [media])];
   if (p.kicker) kids.push(el("p", { class: "garden-kicker", text: p.kicker }));
-  if (p.title) kids.push(el("p", { class: "garden-title", text: p.title }));
-  return el("figure", { class: "garden-item reveal" + (p.wide ? " wide" : "") }, kids);
+  if (p.title) kids.push(el("p", { class: "garden-title", text: p.title + (p.url ? " ↗" : "") }));
+  // Optional "url": the whole item links out (new tab for outside sites)
+  const inner = p.url
+    ? [el("a", Object.assign({ class: "garden-link", href: p.url },
+        /^https?:/.test(p.url) ? { target: "_blank", rel: "noopener" } : {}), kids)]
+    : kids;
+  return el("figure", { class: "garden-item reveal" + (p.wide ? " wide" : "") }, inner);
 }
 const isGarden = grid && grid.dataset.layout === "masonry";
 

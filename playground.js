@@ -1,6 +1,6 @@
 // Experiments shown on Garden (playground.html), in order.
 // To add one, copy a block between { } and change the values.
-// Garden items are just looping videos in a masonry grid: no link, no zoom.
+// Garden items are looping videos in a masonry grid. Add "url" to make one link out.
 // "video" plays silently on loop; "cover" is the still shown before it loads.
 // "kicker" is the small grey line above the title, e.g. "2026 / Wearable".
 // "size" is the video's width and height, so the grid doesn't jump while loading.
@@ -34,5 +34,16 @@ window.PLAYGROUND = [
     "size": [1068, 720],
     "wide": true,
     "outline": true
+  },
+  {
+    "id": "letter-in-a-bottle",
+    "kicker": "2026 / Vibe coding",
+    "title": "Letter in a Bottle",
+    "cover": "assets/garden/letter-in-a-bottle.jpg",
+    "video": "assets/garden/letter-in-a-bottle.mp4",
+    "size": [1068, 720],
+    "wide": true,
+    "outline": true,
+    "url": "https://rosannaxiaoyanzhou.github.io/t-c-final-project/"
   }
 ];
